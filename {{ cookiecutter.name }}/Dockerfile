@@ -75,7 +75,7 @@ ENTRYPOINT ["tini", "--"]
 #
 FROM base AS web
 HEALTHCHECK --interval=15s --timeout=15s --start-period=15s --retries=3 \
-  CMD wget --quiet --tries=1 --output-document=/dev/null http://localhost:8000/api/v1/healthchecks/
+  CMD ["wget", "--quiet", "--tries=1", "--output-document=/dev/null", "http://localhost:8000/api/v1/healthchecks/"]
 
 CMD ["sh", "-c", "python manage.py migrate \
   && exec uwsgi \
@@ -98,7 +98,7 @@ FROM base AS worker
 
 ENV _CELERY_APP=app.celery
 HEALTHCHECK --interval=15s --timeout=15s --start-period=5s --retries=3 \
-  CMD celery --app=${_CELERY_APP} inspect ping --destination=${WORKER_NAME:-celery}@$HOSTNAME
+  CMD ["sh", "-c", "celery --app=${_CELERY_APP} inspect ping --destination=${WORKER_NAME:-celery}@$HOSTNAME"]
 
 CMD ["sh", "-c", "exec celery \
   --app=${_CELERY_APP} \
