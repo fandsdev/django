@@ -5,55 +5,56 @@ description = "{{ cookiecutter.description }}"
 readme = "README.md"
 requires-python = ">=3.14, <3.15"
 dependencies = [
-    "bcrypt>=5.0.0",
-    "celery==5.6.3",
-    "django-axes>=8.3.1",
+    "bcrypt>=5.1.0",
+    "celery==5.7.0",
+    "django-axes>=9.1.0",
     "django-environ>=0.14.0",
-    "django-filter>=26.1",
+    "django-filter>=26.2",
     "django-ipware>=7.0.1",
     "django-split-settings>=1.3.2",
     "django-storages>=1.14.6",
     "django>=5.2.16,<6.0",
     "djangorestframework-simplejwt[crypto]>=5.5.1",
-    "djangorestframework>=3.17.1",
+    "djangorestframework>=3.18.3",
     "drf-spectacular[sidecar]>=0.30.0",
-    "orjson>=3.11.9",
-    "pillow>=12.3.0",
+    "orjson>=3.13.0",
+    "packaging>=26.2",  # kombu imports it for the redis transport without declaring it
+    "pillow>=13.0.0",
     "polib>=1.2.0",
     "psycopg[binary]>=3.3.4",
-    "redis>=8.0.1",
-    "sentry-sdk>=2.66.0",
+    "redis>=8.2.1",
+    "sentry-sdk>=3.1.0",
     "whitenoise>=6.12.0",
 ]
 
 [dependency-groups]
 dev = [
-    "django-stubs>=6.0.7",
-    "djangorestframework-stubs>=3.17.0",
-    "dotenv-linter>=0.8.0",
+    "django-stubs>=6.1.3",
+    "djangorestframework-stubs>=3.18.2",
+    "dotenv-linter>=0.9.0",
     "faker>=40.32.0",
     "freezegun>=1.5.5",
-    "ipython>=9.15.0",
-    "jedi>=0.20.0",
+    "ipython>=9.19.1",
+    "jedi>=0.20.2",
     "model-bakery>=1.24.0",
-    "mypy>=2.3.0",
-    "pymarkdownlnt>=0.9.39",
-    "pytest-deadfixtures>=3.1.0",
-    "pytest-django>=4.12.0",
-    "pytest-env>=1.7.0",
+    "mypy>=2.5.0",
+    "pymarkdownlnt>=0.9.43",
+    "pytest-deadfixtures>=4.0.1",
+    "pytest-django>=4.14.0",
+    "pytest-env>=1.10.2",
     "pytest-freezer>=0.4.9",
-    "pytest-mock>=3.15.1",
-    "pytest-randomly>=4.1.0",
+    "pytest-mock>=3.17.0",
+    "pytest-randomly>=5.1.0",
     "pytest-xdist[psutil]>=3.8.0",
-    "ruff>=0.15.22",
-    "toml-sort>=0.24.4",
+    "ruff>=0.17.8",
+    "toml-sort>=0.26.0",
     "types-freezegun>=1.1.10",
     "types-pillow>=10.2.0.20240822",
-    "types-polib>=1.2.0.20260518",
+    "types-polib>=1.2.0.20261217",
 ]
 
 [tool.uv]
-required-version = ">=0.6.0"
+required-version = ">=0.13.0"
 
 [tool.pymarkdown.plugins.md013]
 enabled = false
@@ -95,6 +96,7 @@ ignore = [
     "B904",  # within an `except` clause, raise exceptions with [...]
     "C408",  # unnecessary `dict` call (rewrite as a literal)
     "COM812",  # trailing comma missing; may not be compatible with ruff formatter
+    "CPY001",  # missing copyright notice at top of file
     "D100",  # missing docstring in public module
     "D101",  # missing docstring in public class
     "D102",  # missing docstring in public method

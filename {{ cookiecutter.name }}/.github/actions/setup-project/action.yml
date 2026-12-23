@@ -10,14 +10,13 @@ runs:
 
   steps:
     - name: setup uv
-      uses: astral-sh/setup-uv@v5
+      uses: astral-sh/setup-uv@v10.3.3
       with:
-        pyproject-file: "pyproject.toml"
         enable-cache: true
         cache-dependency-glob: 'uv.lock'
 
     - name: setup python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v6
       id: setup-python
       with:
         python-version-file: pyproject.toml
