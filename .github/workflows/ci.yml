@@ -18,7 +18,7 @@ jobs:
       postgres:
         env:
           POSTGRES_PASSWORD: secret
-        image: postgres:16.2-alpine
+        image: postgres:17-alpine
         options: >-
           --health-cmd "pg_isready -h 127.0.0.1"
           --health-interval 1s
@@ -31,12 +31,12 @@ jobs:
       DATABASE_URL: postgres://postgres:secret@localhost:5432/postgres
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: setup uv  # let uv handle python setup, like on developers machine
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.3.3
         with:
-          pyproject-file: "{{ cookiecutter.name }}/pyproject.toml"
+          version-file: "{{ cookiecutter.name }}/pyproject.toml"
           enable-cache: true
           cache-dependency-glob: "{{ cookiecutter.name }}/uv.lock"
 
@@ -61,17 +61,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: setup uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.3.3
         with:
-          pyproject-file: "{{ cookiecutter.name }}/pyproject.toml"
+          version-file: "{{ cookiecutter.name }}/pyproject.toml"
           enable-cache: true
           cache-dependency-glob: "{{ cookiecutter.name }}/uv.lock"
 
       - name: get python version  # python itself not needed, just to get the latest compatible version with project
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         id: setup-python
         with:
           python-version-file: "{{ cookiecutter.name }}/pyproject.toml"
@@ -86,10 +86,10 @@ jobs:
         uses: docker/setup-qemu-action@v3
 
       - name: setup buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: make sure docker image is buildable
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           build-args: |
             PYTHON_VERSION=${{ steps.setup-python.outputs.python-version }}

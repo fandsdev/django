@@ -12,7 +12,7 @@ x-default-depends_on: &default-depends_on
 
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:17-alpine
     environment:
       - POSTGRES_HOST_AUTH_METHOD=trust
     ports:
