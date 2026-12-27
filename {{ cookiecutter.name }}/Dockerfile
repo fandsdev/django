@@ -97,7 +97,7 @@ CMD ["sh", "-c", "python manage.py migrate \
 FROM base AS worker
 
 ENV _CELERY_APP=app.celery
-HEALTHCHECK --interval=15s --timeout=15s --start-period=5s --retries=3 \
+HEALTHCHECK --interval=60s --timeout=15s --start-period=60s --retries=3 \
   CMD ["sh", "-c", "celery --app=${_CELERY_APP} inspect ping --destination=${WORKER_NAME:-celery}@$HOSTNAME"]
 
 CMD ["sh", "-c", "exec celery \
